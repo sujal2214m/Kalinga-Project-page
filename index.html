@@ -516,6 +516,13 @@
       </div>
 
       <div class="field">
+        <label for="department">Department name</label>
+        <input id="department" name="department" class="caps" maxlength="30" placeholder="Department name" data-msg="Enter the department name">
+        <p class="hint">Your department, like <span class="eg">CS &amp; IT</span>.</p>
+        <p class="err">Enter the department name</p>
+      </div>
+
+      <div class="field">
         <label for="code">Subject code</label>
         <input id="code" name="code" class="caps" maxlength="20" placeholder="e.g. BTCSAIML307P" data-msg="Enter the subject code">
         <p class="hint">A short code of letters and numbers, like <span class="eg">BTCSAIML307P</span>. It is printed as “Course code” on the cover.</p>
@@ -686,16 +693,16 @@ applyFont(fontId);
 const CAPS = { label: 51, comic: 56, comicB: 56, name: 43.75 };   // cap heights in template px
 
 const DETAIL_X = 533;
-const DETAIL_BASE = [2514.5, 2604.4, 2694.3, 2784.2, 2874.1];
+const DETAIL_BASE = [2514.5, 2604.4, 2694.3, 2784.2, 2874.1, 2964];
 const BOX = { left: 933, first: 45, pitch: 99.57, midY: 2754.5, count: 8 };
 
 const DEFAULTS = {
-  session: "", semester: "", subject: "", program: "", code: "", teacher: "",
+  session: "", semester: "", subject: "", program: "", department: "", code: "", teacher: "",
   name: "", roll: "", enroll: ""
 };
 const PERSONAL = ["name", "roll", "enroll"];
 let showRoll = true;
-const REQUIRED = ["session", "semester", "subject", "program", "code", "teacher", "name", "enroll"];
+const REQUIRED = ["session", "semester", "subject", "program", "department", "code", "teacher", "name", "enroll"];
 
 /* ---------- Fonts: size text by cap height and stretch to the PSD's measured widths ---------- */
 const CAL = {};
@@ -769,7 +776,7 @@ function values() {
   const g = id => document.getElementById(id).value;
   return {
     session: up(g("session")), semester: g("semester"), subject: up(g("subject")),
-    program: up(g("program")), code: up(g("code")).replace(/ /g, ""), teacher: person(g("teacher")),
+    program: up(g("program")), department: up(g("department")), code: up(g("code")).replace(/ /g, ""), teacher: person(g("teacher")),
     name: up(g("name")), roll: showRoll ? up(g("roll")).replace(/ /g, "") : "", enroll: up(g("enroll")).replace(/ /g, "")
   };
 }
@@ -973,6 +980,7 @@ function render(ctx, s, v, placeholders) {
   if (showRoll) {
     detail(3, "ROLL NO", 337, ".-", null);
     detail(4, "ENROLLMENT NO", 0, ".-", v.enroll, "00000000000000");
+    detail(5, "DEPARTMENT", 0, "- ", v.department, "CS & IT");
 
     // Roll number, one character per box
     const chars = Array.from(v.roll).slice(0, BOX.count);
@@ -982,6 +990,7 @@ function render(ctx, s, v, placeholders) {
     });
   } else {
     detail(3, "ENROLLMENT NO", 0, ".-", v.enroll, "00000000000000");   // no roll row: enrollment moves up
+    detail(4, "DEPARTMENT", 0, "- ", v.department, "CS & IT");
   }
 
   // Submitted to / by
